@@ -11,8 +11,12 @@ while True:
     print("6. Libro mejor evaluado")
     print("7. Eliminar libro")
     print("8. Salir")
-    op=int(input("Elija una opcion 1-8: "))
-
+    while True:
+        try:
+            op=int(input("Elija una opcion 1-8: "))
+            break
+        except ValueError:
+            print("Error, opcion no valida")
     if op==1:
         fn.agregar_libro()
         
@@ -34,10 +38,10 @@ while True:
         
     elif op==6:
         print("6. Libro mejor evaluado")
-
+        fn.mejor_libro_evaluado()
     elif op==7:
         print("7. Eliminar libro")
-
+        fn.eliminar_libro()
     elif op==8:
         print("8. Salir")
         break
